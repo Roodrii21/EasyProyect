@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego: Adivina el numero</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+ <h1> Adivina el Numero (0 al 100)</h1>
+<p>Escribí tu numero y probá suerte:</p>
+
+<!-- Campo para escribir el numero-->
+<input type="number" id="entrada" min="1" max="100">
+<!-- boton para enviar el numero-->
+<button id="boton">Probar</button>
+<p id="resultado"></p>
+<script> 
+// generamos un numero aleatorio entre 1 y 100
+// math.random() da un numero entre 0 y 1, lo multiplicamos por 100 y le sumamos 1
+const numeroSecreto = Math.floor(Math.random() * 100) + 1;
+
+console.log("numero secreto (debug):", numeroSecreto); // prueba para ver el numero
+
+// obtenemos los elementos del HTML para usarlos en el Js
+const input = document.getElementById("entrada"); // el cuadro dobde escribis el numero
+const boton = document.getElementById("boton"); // el boton "probar"
+const resultado = document.getElementById("resultado"); // el parrafo donde mostramos mensajes
+
+// le decimos al boton que cuando lo cliquees, ejecute esta funcion
+boton.addEventListener("click", ()=> {
+    // convertimos el calor que escribio el usuario a numero
+    const intento = Number(input.value);
+    // comparamos el intento con el numero secreto
+    if (intento === numeroSecreto){
+        resultado.textContent = "¡Adivinaste el numero!";
+        resultado.style.color = "green";
+    } else if (intento > numeroSecreto) {
+        resultado.textContent = "El numero es mas bajo"
+        resultado.style.color = "blue";
+    }
+});
+
+</script>
+</body>
+</html>
